@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eropi Sport | Jersey dan Kaos Custom Tanpa Minimal Order</title>
-  <meta name="description" content="Eropi Sport menerima jersey dan kaos custom dengan free design, tanpa minimal order, dan bisa satuan. Lihat contoh desain lalu order lewat WhatsApp.">
+  <meta name="description" content="Eropi Sport menerima jersey dan kaos custom dengan free design, tanpa minimal order, dan bisa satuan. Lihat contoh desain, susun pesan ordermu, lalu kirim lewat WhatsApp.">
   <meta name="theme-color" content="#d90429">
   <meta property="og:title" content="Eropi Sport | Freedom in Style">
   <meta property="og:description" content="Jersey dan kaos custom, free design, tanpa minimal order, satuan bisa.">
@@ -15,8 +15,9 @@
 </head>
 <body>
   <a class="skip-link" href="#katalog">Langsung ke katalog</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
 
-  <header class="site-header">
+  <header class="site-header" id="site-header">
     <a class="brand" href="#atas" aria-label="Eropi Sport, kembali ke atas">
       <img src="assets/logo.jpg" alt="" width="44" height="44">
       <span><strong>EROPI</strong><small>SPORT</small></span>
@@ -25,94 +26,114 @@
       <a href="#kategori">Kategori</a>
       <a href="#katalog">Katalog</a>
       <a href="#ramadan">Ramadan</a>
+      <a href="#order-builder">Susun order</a>
       <a href="#cara-order">Cara order</a>
     </nav>
     <a class="header-cta" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20jersey%20atau%20kaos%20custom." target="_blank" rel="noopener">Chat WhatsApp</a>
   </header>
 
   <main id="atas">
-    <section class="hero" aria-labelledby="judul-utama">
-      <div class="hero-copy">
-        <p class="hero-kicker">Freedom in Style</p>
-        <h1 id="judul-utama">Jersey custom. <span>Desainmu yang pegang arah.</span></h1>
-        <p class="hero-lead">Buat tim, komunitas, event, atau gaya sendiri. Konsultasi dan revisi desain dibantu sampai sreg, tanpa minimal order dan satuan pun bisa.</p>
-        <div class="hero-actions">
-          <a class="button button-light" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20konsultasi%20desain%20custom." target="_blank" rel="noopener">Mulai konsultasi gratis</a>
+    <section class="hero" id="hero" aria-labelledby="judul-utama">
+      <div class="hero-layer hero-stripes" data-depth="0.12" aria-hidden="true"></div>
+      <div class="hero-layer hero-compass-giant" data-depth="0.22" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="47"></circle><circle cx="50" cy="50" r="36"></circle><path d="M50 1 L57 43 L99 50 L57 57 L50 99 L43 57 L1 50 L43 43 Z"></path></svg>
+      </div>
+      <div class="hero-layer hero-word" data-depth="0.06" aria-hidden="true">EROPI</div>
+
+      <div class="hero-copy" data-depth="0.04">
+        <p class="hero-kicker reveal">Freedom in Style</p>
+        <h1 id="judul-utama" class="reveal">Jersey custom. <span>Desainmu yang pegang arah.</span></h1>
+        <p class="hero-lead reveal">Buat tim, komunitas, event, atau gaya sendiri. Konsultasi dan revisi desain dibantu sampai sreg, tanpa minimal order dan satuan pun bisa.</p>
+        <div class="hero-actions reveal">
+          <a class="button button-light" href="#order-builder">Susun pesan ordermu</a>
           <a class="button button-outline" href="#katalog">Lihat contoh desain</a>
         </div>
-        <ul class="hero-points" aria-label="Keunggulan Eropi Sport">
+        <ul class="hero-points reveal" aria-label="Keunggulan Eropi Sport">
           <li>Free design</li>
           <li>Tanpa minimal order</li>
           <li>Satuan bisa</li>
         </ul>
       </div>
+
       <div class="hero-visual" aria-label="Contoh jersey custom Eropi Sport">
-        <figure class="hero-photo hero-photo-main">
+        <figure class="hero-photo hero-photo-main" data-depth="0.1">
           <img src="assets/jersey-agustusan.jpg" alt="Jersey custom merah putih tema Agustusan, tampak depan dan belakang" width="1080" height="1080" fetchpriority="high">
         </figure>
-        <figure class="hero-photo hero-photo-small">
+        <figure class="hero-photo hero-photo-small" data-depth="0.3">
           <img src="assets/jersey-gaming-merah.jpg" alt="Jersey gaming custom hitam merah tampak depan dan belakang" width="1078" height="1078">
         </figure>
-        <div class="compass-mark" aria-hidden="true">
-          <svg viewBox="0 0 100 100" role="img"><circle cx="50" cy="50" r="43"></circle><path d="M50 3 L58 42 L97 50 L58 58 L50 97 L42 58 L3 50 L42 42 Z"></path></svg>
+        <div class="hero-chip hero-chip-a" data-depth="0.42" aria-hidden="true">Free design</div>
+        <div class="hero-chip hero-chip-b" data-depth="0.36" aria-hidden="true">Satuan bisa</div>
+        <div class="compass-mark" data-depth="0.5" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"></circle><path d="M50 3 L58 42 L97 50 L58 58 L50 97 L42 58 L3 50 L42 42 Z"></path></svg>
         </div>
       </div>
+
+      <a class="scroll-hint" href="#kategori" aria-label="Gulir ke bawah">
+        <span>Gulir</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0 6-6m-6 6-6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
     </section>
 
     <div class="ticker" aria-label="Layanan Eropi Sport">
-      <div>
-        <span>Jersey tim</span><i></i><span>Kaos custom</span><i></i><span>Free design</span><i></i><span>Satuan bisa</span><i></i><span>Tanpa minimal order</span><i></i>
-        <span>Jersey tim</span><i></i><span>Kaos custom</span><i></i><span>Free design</span><i></i><span>Satuan bisa</span><i></i><span>Tanpa minimal order</span><i></i>
+      <div class="ticker-track">
+        <span>Jersey tim</span><i></i><span>Kaos custom</span><i></i><span>Free design</span><i></i><span>Satuan bisa</span><i></i><span>Tanpa minimal order</span><i></i><span>Koleksi Ramadan</span><i></i>
+        <span>Jersey tim</span><i></i><span>Kaos custom</span><i></i><span>Free design</span><i></i><span>Satuan bisa</span><i></i><span>Tanpa minimal order</span><i></i><span>Koleksi Ramadan</span><i></i>
       </div>
     </div>
 
     <section class="intro section-pad" aria-labelledby="judul-intro">
-      <div>
+      <div class="reveal">
         <p class="section-label">Kenapa Eropi</p>
         <h2 id="judul-intro">Punya referensi? Kirim saja. Belum punya? Kita cari arahnya bareng.</h2>
       </div>
-      <div class="intro-copy">
+      <div class="intro-copy reveal">
         <p>Kamu bisa memilih contoh dari katalog atau mengirim gambar, warna, nama tim, dan konsep yang sudah ada di kepala. Desainnya dibantu dan direvisi sampai terasa pas sebelum masuk produksi.</p>
-        <p>Harga menyesuaikan kebutuhan. Tanyakan langsung lewat WhatsApp supaya admin bisa menghitung dari desain, jumlah, dan pilihan produkmu.</p>
+        <p>Harga menyesuaikan kebutuhan. Susun pesanmu di bawah atau tanyakan langsung lewat WhatsApp supaya admin bisa menghitung dari desain, jumlah, dan pilihan produkmu.</p>
+        <div class="intro-stats" aria-label="Ringkasan layanan">
+          <div><strong><span data-count="20">0</span></strong><span>desain Koleksi Ramadan</span></div>
+          <div><strong><span data-count="3">0</span></strong><span>langkah cara order</span></div>
+          <div><strong><span data-count="1">0</span> pcs</strong><span>pesanan terkecil yang bisa</span></div>
+        </div>
       </div>
     </section>
 
     <section id="kategori" class="categories" aria-labelledby="judul-kategori">
-      <div class="section-head section-pad">
+      <div class="section-head section-pad reveal">
         <p class="section-label">Kategori</p>
         <h2 id="judul-kategori">Mau bikin apa hari ini?</h2>
       </div>
 
       <article class="category-row">
-        <a class="category-image" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20jersey%20tim%20custom." target="_blank" rel="noopener" aria-label="Tanya jersey tim custom lewat WhatsApp">
-          <img src="assets/jersey-gaming-biru.jpg" alt="Jersey gaming custom biru hitam tampak depan dan belakang" loading="lazy" width="1075" height="1075">
+        <a class="category-image parallax-frame" href="#order-builder" data-pick-category="Jersey tim dan komunitas" aria-label="Susun order jersey tim custom">
+          <img class="parallax-img" src="assets/jersey-gaming-biru.jpg" alt="Jersey gaming custom biru hitam tampak depan dan belakang" loading="lazy" width="1075" height="1075">
         </a>
-        <div class="category-copy">
-          <span class="category-number">01</span>
+        <div class="category-copy reveal">
+          <span class="category-number" aria-hidden="true">01</span>
           <h3>Jersey tim dan komunitas</h3>
           <p>Untuk olahraga, gaming, komunitas, dan event. Nama, nomor, warna, serta identitas tim bisa masuk ke desain.</p>
-          <a href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20jersey%20tim%20custom." target="_blank" rel="noopener">Tanya jersey tim</a>
+          <a href="#order-builder" data-pick-category="Jersey tim dan komunitas">Susun order jersey tim</a>
         </div>
       </article>
 
       <article class="category-row reverse">
-        <a class="category-image" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20kaos%20custom." target="_blank" rel="noopener" aria-label="Tanya kaos custom lewat WhatsApp">
-          <img src="assets/kaos-kopi-maroon.jpg" alt="Kaos custom maroon bertema kopi" loading="lazy" width="1080" height="1080">
+        <a class="category-image parallax-frame" href="#order-builder" data-pick-category="Kaos custom" aria-label="Susun order kaos custom">
+          <img class="parallax-img" src="assets/kaos-kopi-maroon.jpg" alt="Kaos custom maroon bertema kopi" loading="lazy" width="1080" height="1080">
         </a>
-        <div class="category-copy">
-          <span class="category-number">02</span>
+        <div class="category-copy reveal">
+          <span class="category-number" aria-hidden="true">02</span>
           <h3>Kaos custom satuan</h3>
           <p>Tulisan favorit, gambar sendiri, atau konsep buat komunitas. Satu kaos saja tetap bisa dibantu.</p>
-          <a href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20kaos%20custom." target="_blank" rel="noopener">Tanya kaos custom</a>
+          <a href="#order-builder" data-pick-category="Kaos custom">Susun order kaos custom</a>
         </div>
       </article>
 
       <article class="category-row">
-        <a class="category-image" href="#ramadan" aria-label="Lihat koleksi Ramadan Eropi Sport">
-          <img src="assets/koleksi-ramadan.jpg" alt="Poster Koleksi Ramadan Eropi Sport, segera open PO" loading="lazy" width="1080" height="1350">
+        <a class="category-image parallax-frame" href="#ramadan" aria-label="Lihat koleksi Ramadan Eropi Sport">
+          <img class="parallax-img" src="assets/koleksi-ramadan.jpg" alt="Poster Koleksi Ramadan Eropi Sport, segera open PO" loading="lazy" width="1080" height="1350">
         </a>
-        <div class="category-copy">
-          <span class="category-number">03</span>
+        <div class="category-copy reveal">
+          <span class="category-number" aria-hidden="true">03</span>
           <h3>Koleksi Ramadan</h3>
           <p>Segera open PO dengan 20 desain pilihan: 10 koko, 6 tunik, dan 4 couple.</p>
           <a href="#ramadan">Lihat info Ramadan</a>
@@ -122,140 +143,264 @@
 
     <section id="katalog" class="catalog section-pad" aria-labelledby="judul-katalog">
       <div class="catalog-head">
-        <div>
+        <div class="reveal">
           <p class="section-label">Katalog contoh</p>
           <h2 id="judul-katalog">Lihat gayanya, lalu bikin versimu.</h2>
         </div>
-        <p>Foto dan mockup berikut berasal dari postingan Instagram Eropi Sport. Desain akhir tetap bisa disesuaikan dengan kebutuhanmu.</p>
+        <p class="reveal">Foto dan mockup berikut berasal dari postingan Instagram Eropi Sport. Ketuk foto untuk melihat lebih besar, atau langsung pakai desainnya sebagai referensi ordermu.</p>
       </div>
 
-      <div class="filters" role="group" aria-label="Saring katalog">
+      <div class="filters reveal" role="group" aria-label="Saring katalog">
         <button type="button" class="is-active" data-filter="semua">Semua</button>
         <button type="button" data-filter="jersey">Jersey</button>
         <button type="button" data-filter="kaos">Kaos dan hoodie</button>
       </div>
 
       <div class="gallery" id="galeri">
-        <figure class="gallery-item" data-category="jersey">
-          <img src="assets/jersey-agustusan.jpg" alt="Jersey custom tema Agustusan merah putih" loading="lazy" width="1080" height="1080">
-          <figcaption><strong>Jersey Agustusan</strong><span>Tema merah putih</span></figcaption>
+        <figure class="gallery-item reveal" data-category="jersey" data-design="Jersey Agustusan (tema merah putih)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Jersey Agustusan">
+            <img src="assets/jersey-agustusan.jpg" alt="Jersey custom tema Agustusan merah putih" loading="lazy" width="1080" height="1080">
+          </button>
+          <figcaption><strong>Jersey Agustusan</strong><span>Tema merah putih</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" data-category="jersey">
-          <img src="assets/jersey-gaming-merah.jpg" alt="Jersey gaming hitam dengan aksen merah" loading="lazy" width="1078" height="1078">
-          <figcaption><strong>Jersey gaming</strong><span>Hitam dan merah</span></figcaption>
+        <figure class="gallery-item reveal" data-category="jersey" data-design="Jersey gaming (hitam dan merah)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Jersey gaming hitam merah">
+            <img src="assets/jersey-gaming-merah.jpg" alt="Jersey gaming hitam dengan aksen merah" loading="lazy" width="1078" height="1078">
+          </button>
+          <figcaption><strong>Jersey gaming</strong><span>Hitam dan merah</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" data-category="jersey">
-          <img src="assets/jersey-gaming-biru.jpg" alt="Jersey gaming hitam dengan aksen biru" loading="lazy" width="1075" height="1075">
-          <figcaption><strong>Jersey gaming</strong><span>Hitam dan biru</span></figcaption>
+        <figure class="gallery-item reveal" data-category="jersey" data-design="Jersey gaming (hitam dan biru)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Jersey gaming hitam biru">
+            <img src="assets/jersey-gaming-biru.jpg" alt="Jersey gaming hitam dengan aksen biru" loading="lazy" width="1075" height="1075">
+          </button>
+          <figcaption><strong>Jersey gaming</strong><span>Hitam dan biru</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" data-category="kaos">
-          <img src="assets/kaos-kopi-maroon.jpg" alt="Kaos maroon dengan ilustrasi kopi" loading="lazy" width="1080" height="1080">
-          <figcaption><strong>Kaos tema kopi</strong><span>Warna maroon</span></figcaption>
+        <figure class="gallery-item reveal" data-category="kaos" data-design="Kaos tema kopi (maroon)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Kaos tema kopi maroon">
+            <img src="assets/kaos-kopi-maroon.jpg" alt="Kaos maroon dengan ilustrasi kopi" loading="lazy" width="1080" height="1080">
+          </button>
+          <figcaption><strong>Kaos tema kopi</strong><span>Warna maroon</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item tall" data-category="kaos">
-          <img src="assets/hoodie-maroon.jpg" alt="Hoodie custom maroon dipakai di luar ruangan" loading="lazy" width="1080" height="1350">
-          <figcaption><strong>Hoodie custom</strong><span>Foto pemakaian</span></figcaption>
+        <figure class="gallery-item tall reveal" data-category="kaos" data-design="Hoodie custom (maroon)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Hoodie custom maroon">
+            <img src="assets/hoodie-maroon.jpg" alt="Hoodie custom maroon dipakai di luar ruangan" loading="lazy" width="1080" height="1350">
+          </button>
+          <figcaption><strong>Hoodie custom</strong><span>Foto pemakaian</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" data-category="jersey">
-          <img src="assets/jersey-gaming-ungu.jpg" alt="Jersey gaming hitam dengan aksen ungu dan pink" loading="lazy" width="1073" height="1073">
-          <figcaption><strong>Jersey gaming</strong><span>Hitam dan ungu</span></figcaption>
+        <figure class="gallery-item reveal" data-category="jersey" data-design="Jersey gaming (hitam dan ungu)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Jersey gaming hitam ungu">
+            <img src="assets/jersey-gaming-ungu.jpg" alt="Jersey gaming hitam dengan aksen ungu dan pink" loading="lazy" width="1073" height="1073">
+          </button>
+          <figcaption><strong>Jersey gaming</strong><span>Hitam dan ungu</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" data-category="jersey">
-          <img src="assets/jersey-indonesia.jpg" alt="Contoh jersey bertema Indonesia warna merah dan putih" loading="lazy" width="1024" height="1024">
-          <figcaption><strong>Jersey tema Indonesia</strong><span>Merah dan putih</span></figcaption>
+        <figure class="gallery-item reveal" data-category="jersey" data-design="Jersey tema Indonesia (merah dan putih)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Jersey tema Indonesia">
+            <img src="assets/jersey-indonesia.jpg" alt="Contoh jersey bertema Indonesia warna merah dan putih" loading="lazy" width="1024" height="1024">
+          </button>
+          <figcaption><strong>Jersey tema Indonesia</strong><span>Merah dan putih</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" data-category="kaos">
-          <img src="assets/kaos-kopi-putih.jpg" alt="Kaos putih dengan ilustrasi gelas kopi" loading="lazy" width="933" height="933">
-          <figcaption><strong>Kaos tema kopi</strong><span>Warna putih</span></figcaption>
+        <figure class="gallery-item reveal" data-category="kaos" data-design="Kaos tema kopi (putih)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Kaos tema kopi putih">
+            <img src="assets/kaos-kopi-putih.jpg" alt="Kaos putih dengan ilustrasi gelas kopi" loading="lazy" width="933" height="933">
+          </button>
+          <figcaption><strong>Kaos tema kopi</strong><span>Warna putih</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item" data-category="kaos">
-          <img src="assets/kaos-eropi-putih.jpg" alt="Kaos putih terlipat dengan logo eRopi" loading="lazy" width="1000" height="1000">
-          <figcaption><strong>Kaos eRopi</strong><span>Logo di dada</span></figcaption>
+        <figure class="gallery-item reveal" data-category="kaos" data-design="Kaos eRopi (logo di dada)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Kaos eRopi putih">
+            <img src="assets/kaos-eropi-putih.jpg" alt="Kaos putih terlipat dengan logo eRopi" loading="lazy" width="1000" height="1000">
+          </button>
+          <figcaption><strong>Kaos eRopi</strong><span>Logo di dada</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
-        <figure class="gallery-item tall" data-category="kaos">
-          <img src="assets/kaos-cotton.jpg" alt="Kaos custom putih dan oranye dipakai sambil memegang skateboard" loading="lazy" width="1080" height="1350">
-          <figcaption><strong>Kaos custom</strong><span>Foto pemakaian</span></figcaption>
+        <figure class="gallery-item tall reveal" data-category="kaos" data-design="Kaos custom (foto pemakaian)">
+          <button type="button" class="gallery-open" aria-label="Lihat besar Kaos custom foto pemakaian">
+            <img src="assets/kaos-cotton.jpg" alt="Kaos custom putih dan oranye dipakai sambil memegang skateboard" loading="lazy" width="1080" height="1350">
+          </button>
+          <figcaption><strong>Kaos custom</strong><span>Foto pemakaian</span>
+            <button type="button" class="pick-design">Pakai desain ini</button>
+          </figcaption>
         </figure>
       </div>
 
-      <div class="catalog-cta">
+      <div class="catalog-cta reveal">
         <p>Sudah ada contoh yang dekat dengan maumu?</p>
-        <a class="button button-red" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20lihat%20katalog%20di%20website%20dan%20mau%20tanya%20desain%20custom." target="_blank" rel="noopener">Kirim referensimu ke WhatsApp</a>
+        <a class="button button-red" href="#order-builder">Susun pesan ordermu</a>
       </div>
     </section>
 
     <section id="ramadan" class="ramadan" aria-labelledby="judul-ramadan">
-      <div class="ramadan-copy">
+      <div class="ramadan-glow" aria-hidden="true"></div>
+      <div class="ramadan-copy reveal">
         <p class="section-label light">Segera open PO</p>
         <h2 id="judul-ramadan">Koleksi Ramadan Eropi Sport</h2>
         <p>Siapkan pilihanmu dari sekarang. Harga dan jadwal open PO bisa ditanyakan langsung ke admin.</p>
         <div class="ramadan-counts" aria-label="Jumlah desain Koleksi Ramadan">
-          <div><strong>10</strong><span>desain koko</span></div>
-          <div><strong>6</strong><span>desain tunik</span></div>
-          <div><strong>4</strong><span>desain couple</span></div>
+          <div><strong><span data-count="10">0</span></strong><span>desain koko</span></div>
+          <div><strong><span data-count="6">0</span></strong><span>desain tunik</span></div>
+          <div><strong><span data-count="4">0</span></strong><span>desain couple</span></div>
         </div>
-        <a class="button button-light" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20Koleksi%20Ramadan%20koko%2C%20tunik%2C%20dan%20couple." target="_blank" rel="noopener">Tanya Koleksi Ramadan</a>
+        <a class="button button-light" href="#order-builder" data-pick-category="Koleksi Ramadan">Amankan pilihan Ramadan</a>
       </div>
-      <figure class="ramadan-poster">
+      <figure class="ramadan-poster reveal" id="ramadan-poster">
         <img src="assets/koleksi-ramadan.jpg" alt="Poster Koleksi Ramadan Eropi Sport dengan 20 desain koko, tunik, dan couple" loading="lazy" width="1080" height="1350">
       </figure>
     </section>
 
+    <section id="order-builder" class="builder section-pad" aria-labelledby="judul-builder">
+      <div class="builder-head reveal">
+        <p class="section-label">Susun order</p>
+        <h2 id="judul-builder">Pilih, isi, kirim. Admin langsung paham maumu.</h2>
+        <p>Tidak perlu bingung mulai chat dari mana. Pilihanmu di sini berubah jadi pesan WhatsApp yang rapi, tinggal kirim.</p>
+      </div>
+
+      <div class="builder-grid">
+        <form class="builder-form reveal" id="builder-form" novalidate>
+          <fieldset>
+            <legend><span class="step-dot">1</span> Mau bikin apa?</legend>
+            <div class="choice-row" id="choice-category" role="radiogroup" aria-label="Pilih kategori">
+              <button type="button" role="radio" aria-checked="true" class="choice is-active" data-value="Jersey tim dan komunitas">Jersey tim</button>
+              <button type="button" role="radio" aria-checked="false" class="choice" data-value="Kaos custom">Kaos custom</button>
+              <button type="button" role="radio" aria-checked="false" class="choice" data-value="Koleksi Ramadan">Koleksi Ramadan</button>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step-dot">2</span> Desain acuannya yang mana?</legend>
+            <div class="design-picker" id="design-picker" role="radiogroup" aria-label="Pilih desain acuan"></div>
+            <p class="field-note">Belum ada yang pas? Pilih desain sendiri, nanti kirim referensimu di chat.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step-dot">3</span> Berapa banyak?</legend>
+            <div class="qty-row">
+              <div class="qty-stepper">
+                <button type="button" id="qty-minus" aria-label="Kurangi jumlah">-</button>
+                <input id="qty-input" type="number" inputmode="numeric" min="1" max="9999" value="1" aria-label="Jumlah pesanan dalam pcs">
+                <button type="button" id="qty-plus" aria-label="Tambah jumlah">+</button>
+              </div>
+              <span class="qty-unit">pcs</span>
+              <div class="qty-presets" aria-label="Pilihan jumlah cepat">
+                <button type="button" data-qty="1">1</button>
+                <button type="button" data-qty="12">12</button>
+                <button type="button" data-qty="24">24</button>
+              </div>
+            </div>
+            <p class="field-note" id="qty-note">Satuan pun bisa, tanpa minimal order.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend><span class="step-dot">4</span> Ada catatan?</legend>
+            <label class="field">
+              <span>Nama tim atau nama kamu <em>(boleh kosong)</em></span>
+              <input id="note-name" type="text" maxlength="60" placeholder="Misalnya: Tim Futsal Garuda" autocomplete="name">
+            </label>
+            <label class="field">
+              <span>Catatan desain <em>(boleh kosong)</em></span>
+              <textarea id="note-text" rows="3" maxlength="300" placeholder="Misalnya: warna utama biru, ada nama dan nomor di punggung, logo tim di dada kiri."></textarea>
+            </label>
+          </fieldset>
+        </form>
+
+        <div class="builder-preview reveal">
+          <div class="phone" aria-label="Pratinjau pesan WhatsApp">
+            <div class="phone-head">
+              <img src="assets/logo.jpg" alt="" width="38" height="38">
+              <div><strong>Eropi Sport</strong><span>online</span></div>
+            </div>
+            <div class="phone-body">
+              <div class="chat-bubble chat-in">Halo, selamat datang di Eropi Sport. Mau bikin apa hari ini?</div>
+              <div class="chat-bubble chat-out">
+                <p id="preview-text"></p>
+                <span class="chat-meta">sekarang <svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5 4.5 10 11 1.5M7 6.5 10.5 10 17 1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              </div>
+            </div>
+          </div>
+          <a class="button button-wa" id="builder-send" href="https://wa.me/6285293818593" target="_blank" rel="noopener">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.8.2-.2.3-.9 1-.9 1.2-.2.2-.3.2-.6.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.7 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
+            Kirim pesan ini ke WhatsApp
+          </a>
+          <p class="builder-note">Tombol ini membuka WhatsApp dengan pesan di atas sudah terisi. Kamu masih bisa mengubahnya sebelum kirim.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="cara-order" class="order section-pad" aria-labelledby="judul-order">
-      <div class="section-head">
+      <div class="section-head reveal">
         <p class="section-label">Cara order</p>
         <h2 id="judul-order">Tiga langkah, langsung jalan.</h2>
       </div>
       <ol class="steps">
-        <li>
+        <li class="reveal">
           <span>1</span>
           <h3>Pilih atau kirim referensi</h3>
           <p>Pilih contoh dari katalog, atau kirim gambar dan konsep desainmu lewat WhatsApp.</p>
         </li>
-        <li>
+        <li class="reveal">
           <span>2</span>
           <h3>Konsultasi dan revisi</h3>
           <p>Desain dibantu dan direvisi sampai sreg. Bagian ini gratis.</p>
         </li>
-        <li>
+        <li class="reveal">
           <span>3</span>
           <h3>Produksi dan kirim</h3>
           <p>Setelah desain dan kebutuhan jelas, pesanan masuk produksi. Tanpa minimal order, satuan bisa.</p>
         </li>
       </ol>
-      <a class="button button-red" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20order.%20Saya%20kirim%20referensi%20desainnya%20di%20sini." target="_blank" rel="noopener">Mulai langkah pertama</a>
+      <a class="button button-red reveal" href="#order-builder">Mulai langkah pertama</a>
     </section>
 
     <section class="faq section-pad" aria-labelledby="judul-faq">
-      <div>
+      <div class="reveal">
         <p class="section-label">Sering ditanyakan</p>
         <h2 id="judul-faq">Sebelum chat, ini jawabannya.</h2>
       </div>
-      <div class="faq-list">
-        <details>
-          <summary>Bisa order satu saja?</summary>
-          <p>Bisa. Eropi Sport menerima pesanan tanpa minimal order, termasuk satuan.</p>
-        </details>
-        <details>
-          <summary>Desainnya bayar lagi?</summary>
-          <p>Konsultasi dan revisi desain dibantu gratis sampai kamu sreg dengan arah desainnya.</p>
-        </details>
-        <details>
-          <summary>Harganya berapa?</summary>
-          <p>Harga perlu dihitung dari produk, desain, dan jumlah pesanan. Chat WhatsApp dan sebutkan kebutuhanmu supaya admin bisa memberi hitungan yang tepat.</p>
-        </details>
-        <details>
-          <summary>Saya belum punya desain. Bisa dibantu?</summary>
-          <p>Bisa. Kirim warna favorit, nama tim, tulisan, atau referensi kasar yang kamu punya. Dari situ desainnya dibantu dikembangkan.</p>
-        </details>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" aria-expanded="false">Bisa order satu saja?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" hidden><p>Bisa. Eropi Sport menerima pesanan tanpa minimal order, termasuk satuan.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" aria-expanded="false">Desainnya bayar lagi?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" hidden><p>Konsultasi dan revisi desain dibantu gratis sampai kamu sreg dengan arah desainnya.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" aria-expanded="false">Harganya berapa?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" hidden><p>Harga perlu dihitung dari produk, desain, dan jumlah pesanan. Susun pesan ordermu di atas, admin akan memberi hitungan yang tepat lewat WhatsApp.</p></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" aria-expanded="false">Saya belum punya desain. Bisa dibantu?<span class="faq-icon" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" hidden><p>Bisa. Kirim warna favorit, nama tim, tulisan, atau referensi kasar yang kamu punya. Dari situ desainnya dibantu dikembangkan.</p></div>
+        </div>
       </div>
     </section>
 
     <section class="final-cta" aria-labelledby="judul-final">
-      <img src="assets/logo.jpg" alt="" width="92" height="92" loading="lazy">
-      <p>Freedom in Style</p>
-      <h2 id="judul-final">Satu desain bagus bisa mulai dari satu chat.</h2>
-      <a class="button button-light" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20jersey%20atau%20kaos%20custom." target="_blank" rel="noopener">Chat Eropi Sport sekarang</a>
+      <div class="final-rings" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"></circle><circle cx="50" cy="50" r="38"></circle><circle cx="50" cy="50" r="28"></circle><path d="M50 2 L56 44 L98 50 L56 56 L50 98 L44 56 L2 50 L44 44 Z"></path></svg>
+      </div>
+      <div class="final-inner reveal">
+        <img src="assets/logo.jpg" alt="" width="92" height="92" loading="lazy">
+        <p>Freedom in Style</p>
+        <h2 id="judul-final">Satu desain bagus bisa mulai dari satu chat.</h2>
+        <a class="button button-light" href="#order-builder">Susun pesan ordermu</a>
+      </div>
     </section>
   </main>
 
@@ -275,6 +420,21 @@
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.5-5.7-1.6l-.4-.2-4.2 1.1 1.1-4.1-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.8.2-.2.3-.9 1-.9 1.2-.2.2-.3.2-.6.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.6 5.7 5 .8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
     <span>Chat admin</span>
   </a>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Foto desain ukuran besar">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Tutup foto">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Foto sebelumnya">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="">
+      <figcaption>
+        <div><strong id="lightbox-title"></strong><span id="lightbox-sub"></span></div>
+        <button type="button" class="button button-light lightbox-pick" id="lightbox-pick">Pakai desain ini</button>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Foto berikutnya">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <script src="script.js"></script>
 </body>
