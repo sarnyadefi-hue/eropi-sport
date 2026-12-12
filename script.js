@@ -6,14 +6,17 @@
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (reducedMotion) document.body.classList.add('reduced-motion');
 
-  /* ================= Parallax engine =================
-     Satu loop requestAnimationFrame, hanya transform.
-     Scroll menggerakkan lapisan hero dan gambar dalam bingkai,
-     mouse menggerakkan lapisan hero di desktop. Semua di-lerp
-     supaya halus dan berhenti sendiri saat sudah diam. */
+  /* ================= Parallax engine kelas atas =================
+     Satu loop requestAnimationFrame, hanya transform dan opacity.
+     Kedalaman berlapis jelas: latar paling lambat, tengah sedang,
+     depan paling cepat. Damping berbasis waktu (bebas frame rate)
+     supaya rasa geraknya sama di 60Hz dan 120Hz. Scroll dan mouse
+     digabung di desktop, di HP cukup scroll. Loop berhenti sendiri
+     saat semua nilai sudah diam. prefers-reduced-motion: diam total. */
   const hero = document.getElementById('hero');
   const heroLayers = hero ? [...hero.querySelectorAll('[data-depth]')] : [];
   const parallaxImgs = [...document.querySelectorAll('.parallax-img')];
+  const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
   const ramadanPoster = document.getElementById('ramadan-poster');
   const ramadanGlow = document.querySelector('.ramadan-glow');
   const finalRings = document.querySelector('.final-rings');
@@ -24,51 +27,92 @@
   let mouseX = 0, mouseY = 0, curMouseX = 0, curMouseY = 0;
   let scrollY = window.scrollY, curScroll = scrollY;
   let rafId = null;
+  let lastT = 0;
 
   const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  // Damping eksponensial: faktor per detik, bukan per frame
+  const damp = (cur, target, lambda, dt) => cur + (target - cur) * (1 - Math.exp(-lambda * dt));
 
-  function frame() {
+  function frame(now) {
     rafId = null;
-    const lerp = reducedMotion ? 1 : 0.085;
-    curMouseX += (mouseX - curMouseX) * lerp;
-    curMouseY += (mouseY - curMouseY) * lerp;
-    curScroll += (scrollY - curScroll) * (reducedMotion ? 1 : 0.14);
-
+    const dt = clamp((now - lastT) / 1000, 0.001, 0.05);
+    lastT = now;
+    if (reducedMotion) {
+      curMouseX = mouseX; curMouseY = mouseY; curScroll = scrollY;
+    } else {
+      curMouseX = damp(curMouseX, mouseX, 5.5, dt);
+      curMouseY = damp(curMouseY, mouseY, 5.5, dt);
+      curScroll = damp(curScroll, scrollY, 9, dt);
+    }
     const vh = window.innerHeight;
+    const scrollDelta = curScroll - scrollY; // sisa lag untuk gerak turunan halus
 
-    // Lapisan hero: gabungan gerak scroll dan mouse, beda kedalaman beda kecepatan
+    // Lapisan hero: scroll + mouse, tiap kedalaman beda kecepatan,
+    // ditambah rotasi dan skala turunan kecil supaya terasa hidup
     if (hero) {
       const heroRect = hero.getBoundingClientRect();
       if (heroRect.bottom > 0 && heroRect.top < vh) {
         const scrolled = clamp(-heroRect.top, 0, heroRect.height);
+        const progress = clamp(scrolled / heroRect.height, 0, 1);
         for (const layer of heroLayers) {
           const depth = parseFloat(layer.dataset.depth || '0');
-          const x = curMouseX * depth * 46;
-          const y = scrolled * depth * 0.55 + curMouseY * depth * 30;
+          let x = curMouseX * depth * 52;
+          let y = scrolled * depth * 0.55 + curMouseY * depth * 34;
           let extra = '';
-          if (layer.classList.contains('hero-photo-small')) extra = ' rotate(3deg)';
+          if (layer.classList.contains('hero-word')) {
+            x += -scrolled * 0.09; // kata raksasa meluncur menyamping paling lambat
+          } else if (layer.classList.contains('hero-compass-giant')) {
+            extra = ` rotate(${(progress * 14).toFixed(2)}deg)`;
+          } else if (layer.classList.contains('hero-photo-main')) {
+            extra = ` scale(${(1 + progress * 0.045).toFixed(4)})`;
+          } else if (layer.classList.contains('hero-photo-small')) {
+            extra = ` rotate(${(3 - progress * 2.2).toFixed(2)}deg)`;
+          } else if (layer.classList.contains('hero-chip')) {
+            extra = ` rotate(${(curMouseX * depth * 7).toFixed(2)}deg)`;
+          } else if (layer.classList.contains('compass-mark')) {
+            extra = ` rotate(${(progress * 70).toFixed(2)}deg)`;
+          }
           layer.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)${extra}`;
         }
       }
     }
 
-    // Gambar kategori: bergerak pelan di dalam bingkainya
+    // Elemen dekorasi generik: kata raksasa, stiker, dan sejenisnya.
+    // data-parallax = kecepatan vertikal, data-parallax-x = menyamping,
+    // data-parallax-rotate = derajat putar sepanjang perjalanan layar.
+    for (const el of parallaxEls) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -80 || r.top > vh + 80) continue;
+      const progress = clamp((vh - r.top) / (vh + r.height), 0, 1);
+      const speed = parseFloat(el.dataset.parallax || '0.3');
+      const speedX = parseFloat(el.dataset.parallaxX || '0');
+      const rot = parseFloat(el.dataset.parallaxRotate || '0');
+      const y = (0.5 - progress) * 160 * speed + scrollDelta * speed * 0.35;
+      const x = (0.5 - progress) * 160 * speedX;
+      el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)` +
+        (rot ? ` rotate(${((0.5 - progress) * rot).toFixed(2)}deg)` : '');
+    }
+
+    // Gambar kategori: bergerak pelan di dalam bingkainya, skala tetap
+    // sedikit di atas 1 supaya tepi tidak pernah kosong
     for (const img of parallaxImgs) {
       const r = img.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) continue;
-      const progress = clamp((vh - r.top) / (vh + r.height), 0, 1); // 0 masuk, 1 keluar
+      const progress = clamp((vh - r.top) / (vh + r.height), 0, 1);
       const shift = (progress - 0.5) * r.height * 0.14;
-      img.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+      img.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) scale(1.06)`;
     }
 
-    // Poster Ramadan: naik dan meluruskan miringnya saat masuk layar
+    // Poster Ramadan: naik, meluruskan miring, skala membesar tipis
     if (ramadanPoster) {
       const r = ramadanPoster.getBoundingClientRect();
       if (r.bottom > 0 && r.top < vh) {
         const progress = clamp((vh - r.top) / (vh + r.height), 0, 1);
         const y = (0.5 - progress) * 70;
         const rot = 2.4 - progress * 2.4;
-        ramadanPoster.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+        const scale = 0.97 + progress * 0.03;
+        ramadanPoster.style.transform =
+          `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
       }
     }
     if (ramadanGlow) {
@@ -76,6 +120,7 @@
       if (r.bottom > 0 && r.top < vh) {
         const progress = clamp((vh - r.top) / (vh + r.height), 0, 1);
         ramadanGlow.style.transform = `translate3d(${(progress * -90).toFixed(1)}px, ${(progress * 60).toFixed(1)}px, 0)`;
+        ramadanGlow.style.opacity = (0.55 + progress * 0.45).toFixed(3);
       }
     }
 
@@ -90,19 +135,22 @@
 
     // Bilah kemajuan scroll, header, tombol WA melayang
     const maxScroll = document.documentElement.scrollHeight - vh;
-    if (progressBar) progressBar.style.transform = `scaleX(${maxScroll > 0 ? clamp(scrollY / maxScroll, 0, 1) : 0})`;
+    if (progressBar) progressBar.style.transform = `scaleX(${maxScroll > 0 ? clamp(curScroll / maxScroll, 0, 1) : 0})`;
     if (header) header.classList.toggle('is-scrolled', scrollY > 24);
     if (floatingWa) floatingWa.classList.toggle('is-visible', scrollY > 520);
 
     const stillMoving =
-      Math.abs(mouseX - curMouseX) > 0.001 ||
-      Math.abs(mouseY - curMouseY) > 0.001 ||
-      Math.abs(scrollY - curScroll) > 0.5;
+      Math.abs(mouseX - curMouseX) > 0.0008 ||
+      Math.abs(mouseY - curMouseY) > 0.0008 ||
+      Math.abs(scrollY - curScroll) > 0.4;
     if (stillMoving) requestFrame();
   }
 
   function requestFrame() {
-    if (rafId === null) rafId = requestAnimationFrame(frame);
+    if (rafId === null) {
+      lastT = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
   }
 
   window.addEventListener('scroll', () => { scrollY = window.scrollY; requestFrame(); }, { passive: true });

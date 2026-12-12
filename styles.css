@@ -1109,3 +1109,407 @@ footer p { max-width: 34rem; margin: 0; }
 /* Penyesuaian v3: judul tidak bertumpuk, anchor tidak tertutup header */
 h2 { line-height: 1.04; }
 section[id], .hero[id] { scroll-margin-top: 76px; }
+
+/* ============================================================
+   Tema v4: gelap penuh hitam merah (perintah Ox, 12 Des 2026)
+   Seluruh halaman hitam arang berlapis, merah merek aksen utama,
+   emas v3 dihilangkan, putih hanya untuk teks dan foto produk.
+   ============================================================ */
+:root {
+  color-scheme: dark;
+  --coal: #07080c;
+  --coal-2: #10131c;
+  --panel: #141826;
+  --panel-2: #1b2033;
+  --red: #e8103a;
+  --red-bright: #ff3355;
+  --red-dark: #8f001d;
+  --maroon: #2a0009;
+  /* Token amber lama dialihkan ke merah supaya emas hilang di semua tempat */
+  --amber: #ff3355;
+  --amber-soft: #ff8fa3;
+  --paper: #12151f;
+  --ink: #f4f5f8;
+  --muted: #b9bdcb;
+  --cloth: #1d2233;
+  --grad-fire: linear-gradient(100deg, var(--red-bright), var(--red) 52%, var(--red-dark) 125%);
+  --grad-gold: linear-gradient(100deg, var(--red-bright), #c4002e 70%, var(--red-dark));
+  --shadow: 0 24px 60px rgba(0, 0, 0, .55);
+}
+body { background: var(--coal); color: var(--ink); }
+::selection { background: var(--red); color: var(--white); }
+:focus-visible { outline-color: var(--red-bright); }
+.skip-link { background: var(--red); color: var(--white); }
+.scroll-progress span { background: linear-gradient(90deg, var(--red-dark), var(--red), var(--red-bright)); }
+
+/* Header */
+.site-header { background: rgba(7, 8, 12, .9); border-bottom-color: rgba(232, 16, 58, .35); }
+.brand small { color: var(--red-bright); }
+
+/* Hero: glow emas diganti merah */
+.hero {
+  background:
+    radial-gradient(38rem 26rem at 92% -6%, rgba(232, 16, 58, .5), transparent 62%),
+    radial-gradient(30rem 22rem at -12% 108%, rgba(143, 0, 29, .45), transparent 60%),
+    radial-gradient(20rem 14rem at 55% 115%, rgba(232, 16, 58, .28), transparent 65%),
+    linear-gradient(158deg, var(--coal-2) 0%, var(--coal) 52%, #160309 125%);
+}
+.hero-stripes { background: repeating-linear-gradient(112deg, transparent 0 90px, rgba(255,51,85,.055) 90px 118px, transparent 118px 210px); }
+.hero-compass-giant { color: rgba(255,51,85,.16); }
+.hero-word { -webkit-text-stroke-color: rgba(255,51,85,.18); }
+.hero-kicker { color: var(--red-bright); }
+h1 span { background: linear-gradient(92deg, var(--red-bright) 5%, var(--red) 55%, #ff7a8a 110%); -webkit-background-clip: text; background-clip: text; }
+.button-outline { border-color: rgba(255,51,85,.75); color: #ffb3c1; }
+.button-outline:hover { background: rgba(232,16,58,.16); }
+.hero-points li { border-color: rgba(255,51,85,.5); color: #ffd7de; background: rgba(7,8,12,.5); }
+.hero-photo { background: var(--panel); box-shadow: 0 30px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(255,51,85,.35), 24px 24px 90px rgba(232,16,58,.32); }
+.hero-photo-small { border-color: var(--red); }
+.hero-chip { background: var(--coal-2); border: 1px solid rgba(255,51,85,.45); }
+.hero-chip-a { background: var(--grad-fire); color: var(--white); border-color: transparent; }
+.hero-chip-b { border-color: transparent; }
+.compass-mark { color: var(--red-bright); }
+.scroll-hint { color: var(--amber-soft); }
+
+/* Ticker murni merah */
+.ticker { background: linear-gradient(92deg, var(--maroon), var(--red-dark) 32%, var(--red) 68%, var(--red-bright) 125%); }
+.ticker i { background: var(--white); }
+
+/* Label bagian terbaca di hitam */
+.section-label { color: var(--red-bright); }
+.section-label.light { color: var(--red-bright); }
+
+/* Intro gelap */
+.intro {
+  background:
+    radial-gradient(30rem 18rem at -8% 0%, rgba(232,16,58,.16), transparent 60%),
+    linear-gradient(180deg, var(--coal), var(--coal-2));
+  border-top: 1px solid rgba(232,16,58,.28);
+}
+.intro-stats { border-top-color: var(--red); }
+
+/* Kategori gelap berlapis */
+.categories {
+  background:
+    radial-gradient(34rem 20rem at 108% 4%, rgba(232,16,58,.14), transparent 60%),
+    linear-gradient(180deg, var(--coal-2), var(--coal));
+  border-top: 1px solid rgba(232,16,58,.22);
+}
+.category-row { border-top-color: rgba(255,255,255,.12); }
+.category-copy a { color: var(--red-bright); }
+.category-copy a:hover { color: #ff7a8a; }
+
+/* Katalog gelap, foto menyala */
+.catalog {
+  background:
+    radial-gradient(34rem 20rem at 105% -4%, rgba(232,16,58,.2), transparent 60%),
+    radial-gradient(28rem 18rem at -10% 104%, rgba(143,0,29,.35), transparent 60%),
+    linear-gradient(180deg, var(--coal), #0b0d15 55%, var(--coal));
+  border-top: 1px solid rgba(232,16,58,.22);
+}
+.filters button { border-color: rgba(255,255,255,.38); color: var(--ink); background: rgba(255,255,255,.03); }
+.filters button:hover { border-color: var(--red-bright); color: var(--white); }
+.gallery-item { background: var(--panel); box-shadow: 0 16px 38px rgba(0,0,0,.55); }
+.gallery-item:hover { box-shadow: 0 28px 56px rgba(0,0,0,.65), 0 0 0 2px rgba(255,51,85,.65), 0 0 44px rgba(232,16,58,.3); }
+.gallery-item figcaption { background: rgba(7,8,12,.86); border-color: rgba(255,51,85,.4); }
+.pick-design { color: var(--white); }
+.catalog-cta { border-color: rgba(255,51,85,.4); }
+
+/* Ramadan: glow emas jadi merah */
+.ramadan {
+  background:
+    radial-gradient(36rem 24rem at 108% -8%, rgba(232,16,58,.4), transparent 60%),
+    radial-gradient(30rem 22rem at -12% 112%, rgba(143,0,29,.55), transparent 62%),
+    linear-gradient(150deg, #1c050c 0%, var(--maroon) 55%, var(--coal) 130%);
+}
+.ramadan-glow { background: radial-gradient(circle, rgba(232,16,58,.45), transparent 65%); }
+.ramadan-counts { background: rgba(255,51,85,.4); border-color: rgba(255,51,85,.4); }
+.ramadan-counts div { background: rgba(7,8,12,.78); }
+.ramadan-poster { box-shadow: 0 34px 80px rgba(0,0,0,.7), 0 0 0 2px rgba(255,51,85,.5); }
+
+/* Pembuat pesan order gelap premium */
+.builder {
+  background:
+    radial-gradient(32rem 20rem at 104% -6%, rgba(232,16,58,.16), transparent 60%),
+    linear-gradient(180deg, var(--coal-2), var(--coal));
+  border-top: 1px solid rgba(232,16,58,.22);
+}
+.builder::before { border-color: rgba(255,51,85,.28); }
+.choice { border-color: rgba(255,255,255,.16); background: var(--panel); color: var(--ink); }
+.choice:hover { border-color: rgba(255,51,85,.6); }
+.choice.is-active {
+  border-color: var(--red-bright);
+  background: linear-gradient(120deg, rgba(232,16,58,.3), rgba(143,0,29,.35));
+  color: var(--white);
+  box-shadow: 0 12px 28px rgba(232,16,58,.4);
+}
+.design-option { background: var(--panel); }
+.design-option span { background: var(--panel-2); color: var(--ink); }
+.design-option.is-active { border-color: var(--red-bright); box-shadow: 0 12px 28px rgba(232,16,58,.5); }
+.design-option.is-active::after { background: var(--red); color: var(--white); }
+.design-option-own { background: repeating-linear-gradient(112deg, #1d0a12 0 14px, #2a0a14 14px 28px); color: #ffb3c1; }
+.qty-stepper { border-color: rgba(255,255,255,.32); background: var(--panel); color: var(--ink); }
+.qty-stepper button { color: var(--ink); }
+.qty-stepper button:hover { background: rgba(232,16,58,.22); }
+.qty-stepper button:active { background: var(--red); color: var(--white); }
+.qty-stepper input { color: var(--white); border-left-color: rgba(255,255,255,.16); border-right-color: rgba(255,255,255,.16); }
+.qty-presets button { border-color: rgba(255,255,255,.18); background: var(--panel); color: var(--ink); }
+.qty-presets button:hover { border-color: var(--red-bright); }
+.field input, .field textarea { border-color: rgba(255,255,255,.18); background: var(--panel); color: var(--white); }
+.field input::placeholder, .field textarea::placeholder { color: #8b90a3; }
+.field input:focus, .field textarea:focus { border-color: var(--red-bright); box-shadow: 0 0 0 4px rgba(232,16,58,.3); }
+
+/* Pratinjau chat mode gelap WhatsApp */
+.phone { background: #0b141a; border-color: #232833; box-shadow: 0 34px 70px rgba(0,0,0,.65), 0 0 0 1px rgba(255,51,85,.25); }
+.phone-head { background: #1f2c34; }
+.phone-body {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255,51,85,.06) 0 26px, transparent 27px),
+    radial-gradient(circle at 84% 68%, rgba(255,51,85,.05) 0 34px, transparent 35px),
+    #0b141a;
+}
+.chat-in { background: #1f2c34; color: #e9edef; }
+.chat-out { background: #005c4b; color: #e7ffdb; }
+.chat-meta { color: rgba(233,237,239,.65); }
+
+/* Cara order dan FAQ gelap */
+.order {
+  background:
+    radial-gradient(28rem 16rem at -10% 0%, rgba(232,16,58,.14), transparent 60%),
+    linear-gradient(180deg, var(--coal), var(--coal-2));
+  border-top: 1px solid rgba(232,16,58,.22);
+}
+.steps { border-top-color: rgba(255,255,255,.14); }
+.steps li { border-bottom-color: rgba(255,255,255,.14); }
+.faq {
+  background: linear-gradient(180deg, var(--coal-2), var(--coal));
+  border-top: 1px solid rgba(232,16,58,.22);
+}
+.faq-list, .faq-item { border-color: rgba(255,255,255,.14); }
+.faq-q { color: var(--ink); }
+.faq-q:hover { color: var(--red-bright); }
+.faq-icon { border-color: var(--red-bright); }
+.faq-icon::before, .faq-icon::after { background: var(--red-bright); }
+.faq-item.is-open .faq-icon { background: var(--red); border-color: var(--red); }
+.faq-item.is-open .faq-icon::before, .faq-item.is-open .faq-icon::after { background: var(--white); }
+
+/* Penutup dan footer */
+.final-cta {
+  background:
+    radial-gradient(34rem 22rem at 50% -12%, rgba(232,16,58,.55), transparent 62%),
+    radial-gradient(24rem 16rem at 88% 112%, rgba(143,0,29,.5), transparent 60%),
+    linear-gradient(165deg, var(--coal-2), var(--coal) 58%, #160309 130%);
+}
+.final-rings { color: rgba(255,51,85,.22); }
+.final-cta p { color: var(--red-bright); }
+footer { background: #05060a; border-top-color: rgba(232,16,58,.35); }
+.footer-links a:hover { color: var(--red-bright); }
+
+/* Lightbox dan toast */
+.lightbox-figure img { background: #0d0f16; }
+.lightbox-close:hover, .lightbox-nav:hover { background: var(--red); color: var(--white); }
+.toast { background: var(--panel-2); color: #ffd7de; border-color: rgba(255,51,85,.5); }
+
+@media (min-width: 720px) {
+  .steps li { border-top-color: rgba(255,255,255,.14); }
+}
+
+/* ============================================================
+   Variasi v5: ritme editorial anti template (arahan Ox)
+   Asimetris, stiker miring, kata raksasa, strip foto, grain.
+   ============================================================ */
+
+/* Tekstur grain halus di atas segalanya, tidak mengganggu klik */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  opacity: .05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* Kata raksasa outline sebagai elemen grafis, digerakkan parallax */
+.giant-word {
+  position: absolute;
+  z-index: 0;
+  top: 8px;
+  left: -12px;
+  font-family: "Arial Narrow", Impact, ui-sans-serif, sans-serif;
+  font-size: clamp(6rem, 24vw, 15rem);
+  font-weight: 950;
+  line-height: .82;
+  letter-spacing: .01em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 51, 85, .15);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  will-change: transform;
+}
+.giant-word-right { left: auto; right: -16px; top: -6px; }
+.giant-word-ramadan { top: auto; bottom: 6px; left: -10px; -webkit-text-stroke-color: rgba(255, 255, 255, .13); }
+.giant-word-final { top: 10px; left: 50%; translate: -50% 0; -webkit-text-stroke-color: rgba(255, 51, 85, .2); }
+.intro, .catalog { position: relative; overflow: hidden; }
+.intro > div, .catalog > *:not(.giant-word) { position: relative; z-index: 1; }
+
+/* Label bagian jadi stiker miring, tidak semua label sama */
+.section-label.sticker {
+  display: inline-block;
+  padding: 7px 14px;
+  background: var(--red);
+  color: var(--white);
+  transform: rotate(-2.5deg);
+  box-shadow: 4px 4px 0 rgba(255, 255, 255, .85);
+}
+
+/* Ritme spasi tidak identik tiap bagian */
+.intro { padding-top: clamp(46px, 7vw, 84px); padding-bottom: clamp(70px, 10vw, 128px); }
+.catalog { padding-top: clamp(64px, 9vw, 118px); }
+.builder { padding-bottom: clamp(72px, 10vw, 132px); }
+.faq { padding-top: clamp(48px, 7vw, 88px); }
+
+/* Intro asimetris: statistik bertangga, bukan sejajar rapi */
+.intro-stats div:nth-child(2) { transform: translateY(18px); }
+.intro-stats div:nth-child(3) { transform: translateY(36px); }
+.intro-stats { padding-bottom: 40px; }
+.intro h2 { transform: rotate(-.6deg); transform-origin: 0 100%; }
+
+/* Kategori: tiap baris beda perlakuan */
+.category-image { position: relative; }
+.category-row:first-of-type .category-image { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 94%); }
+.category-row.reverse .category-image { clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 100%); }
+.category-row:last-of-type .category-image { clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%); }
+.category-number { display: inline-block; transform: rotate(-4deg); }
+.category-row.reverse .category-number { transform: rotate(3deg); }
+.category-copy h3 { letter-spacing: -.02em; }
+.photo-sticker {
+  position: absolute;
+  z-index: 3;
+  top: 18px;
+  left: 16px;
+  padding: 8px 14px;
+  background: var(--white);
+  color: #111;
+  font-size: .85rem;
+  font-weight: 950;
+  letter-spacing: .02em;
+  box-shadow: 0 10px 24px rgba(0,0,0,.45);
+  will-change: transform;
+}
+.photo-sticker.tilt-l { transform: rotate(-5deg); }
+.photo-sticker.tilt-r { transform: rotate(4deg); left: auto; right: 16px; background: var(--red); color: var(--white); }
+
+/* Strip foto asli miring, jalan pelan, menembus batas bagian */
+.photo-strip {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  margin: -26px 0;
+  padding: 14px 0;
+  background: var(--red-dark);
+  transform: rotate(-2deg) scale(1.04);
+  box-shadow: 0 24px 50px rgba(0,0,0,.55);
+}
+.photo-strip-track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: strip-move 46s linear infinite;
+  will-change: transform;
+}
+.photo-strip img {
+  width: 148px;
+  height: 148px;
+  object-fit: cover;
+  border: 4px solid rgba(255,255,255,.9);
+  flex: none;
+}
+.photo-strip img:nth-child(odd) { transform: rotate(2deg); }
+.photo-strip img:nth-child(even) { transform: rotate(-2deg) translateY(6px); }
+@keyframes strip-move { to { transform: translateX(-50%); } }
+
+/* Katalog: kartu beda ukuran dan miring tipis, lurus saat disentuh */
+.gallery-item:nth-child(3n+1) .gallery-open { transform: rotate(-1.1deg); }
+.gallery-item:nth-child(3n+2) .gallery-open { transform: rotate(.9deg); }
+.gallery-item .gallery-open { transition: transform .35s var(--ease-out); }
+.gallery-item:hover .gallery-open, .gallery-item:focus-within .gallery-open { transform: rotate(0deg); }
+.gallery-item:nth-child(1) img { aspect-ratio: .92; }
+.gallery-item:nth-child(4) img { aspect-ratio: 1.12; }
+.gallery-item:nth-child(6) img { aspect-ratio: .88; }
+.gallery-item:nth-child(8) img { aspect-ratio: 1.08; }
+@media (max-width: 719px) {
+  .gallery-item:nth-child(even) { margin-top: 26px; }
+  .gallery { align-items: start; }
+}
+@media (min-width: 720px) {
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(1) img { aspect-ratio: 1.5; }
+  .gallery-item:nth-child(6) { grid-column: span 2; }
+  .gallery-item:nth-child(6) img { aspect-ratio: 1.5; }
+  .gallery-item:nth-child(3) { margin-top: 34px; }
+  .gallery-item:nth-child(7) { margin-top: 34px; }
+}
+
+/* Builder: nomor langkah stiker kotak miring, pratinjau miring tipis */
+.step-dot { border-radius: 9px; transform: rotate(-6deg); }
+.builder-form fieldset:nth-of-type(2) .step-dot { transform: rotate(5deg); }
+.builder-form fieldset:nth-of-type(3) .step-dot { transform: rotate(-3deg); }
+.choice:nth-child(odd) { border-radius: 16px 16px 16px 4px; }
+.choice:nth-child(even) { border-radius: 16px 16px 4px 16px; }
+.phone { transform: rotate(-1.6deg); transition: transform .4s var(--ease-out); }
+.builder-preview:hover .phone { transform: rotate(0deg); }
+
+/* Cara order: langkah bertangga dengan garis putus miring */
+.steps { position: relative; }
+.steps span { border-radius: 14px; transform: rotate(-5deg); }
+.steps li:nth-child(2) span { transform: rotate(4deg); }
+.steps li:nth-child(3) span { transform: rotate(-2deg); }
+.steps li:hover span { transform: rotate(0deg) scale(1.08); }
+@media (min-width: 720px) {
+  .steps li:nth-child(2) { transform: translateY(34px); }
+  .steps li:nth-child(3) { transform: translateY(68px); }
+  .steps { margin-bottom: 96px; }
+  .steps::before {
+    content: "";
+    position: absolute;
+    top: 26px;
+    left: 4%;
+    width: 88%;
+    border-top: 2px dashed rgba(255, 51, 85, .45);
+    transform: rotate(4.5deg);
+    transform-origin: 0 0;
+  }
+}
+
+/* FAQ: ikon kotak miring, item bergeser bergantian di layar lebar */
+.faq-icon { border-radius: 8px; transform: rotate(-6deg); }
+.faq-item.is-open .faq-icon { transform: rotate(129deg); }
+@media (min-width: 720px) {
+  .faq-item:nth-child(even) { margin-left: 42px; }
+}
+
+/* Penutup: logo stiker miring */
+.final-cta img { transform: rotate(-5deg); border: 4px solid rgba(255,255,255,.9); }
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-strip-track { animation: none; }
+  .gallery-item .gallery-open, .phone, .intro h2 { transform: none; }
+}
+
+/* Strip miring tidak boleh bikin halaman bisa digeser menyamping */
+html, body { overflow-x: clip; }
+
+/* Kata raksasa lebih terbaca sebagai elemen grafis */
+.giant-word { top: 26px; -webkit-text-stroke-color: rgba(255, 51, 85, .22); }
+.giant-word-right { top: 18px; }
+.giant-word-ramadan { -webkit-text-stroke-color: rgba(255, 255, 255, .16); }
+
+/* Perbaikan v5: intro tidak kepotong, label builder merah, angka menyala */
+.intro > div, .intro-copy { min-width: 0; }
+.intro-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.intro-stats strong, .ramadan-counts strong { font-size: clamp(2.6rem, 10vw, 4rem); }
+.intro-stats strong span, .ramadan-counts strong span {
+  color: var(--red-bright);
+  -webkit-text-fill-color: var(--red-bright);
+}
+.builder-head > p.section-label { color: var(--red-bright); }
