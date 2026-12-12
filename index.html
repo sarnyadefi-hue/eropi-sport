@@ -11,7 +11,10 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/jersey-agustusan.jpg">
   <link rel="icon" href="assets/logo.jpg">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700,900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -378,7 +381,7 @@
       <a class="button button-red reveal" href="#order-builder">Mulai langkah pertama</a>
     </section>
 
-    <section class="faq section-pad" aria-labelledby="judul-faq">
+    <section id="faq" class="faq section-pad" aria-labelledby="judul-faq">
       <div class="reveal">
         <p class="section-label">Sering ditanyakan</p>
         <h2 id="judul-faq">Sebelum chat, ini jawabannya.</h2>
@@ -412,21 +415,34 @@
         <img src="assets/logo.jpg" alt="" width="92" height="92" loading="lazy">
         <p>Freedom in Style</p>
         <h2 id="judul-final">Satu desain bagus bisa mulai dari satu chat.</h2>
-        <a class="button button-light" href="#order-builder">Susun pesan ordermu</a>
+        <a class="button button-light button-arrow" href="#order-builder"><span>Susun pesan ordermu</span><span class="button-disc" aria-hidden="true">→</span></a>
+        <p class="cta-reassure">Free design, tanpa minimal order, satuan bisa. Pesanmu tersusun rapi, tinggal kirim lewat WhatsApp.</p>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="footer-brand">
-      <img src="assets/logo.jpg" alt="" width="52" height="52" loading="lazy">
-      <div><strong>Eropi Sport</strong><span>eRopi Indonesia</span></div>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo.jpg" alt="" width="52" height="52" loading="lazy">
+        <div><strong>Eropi Sport</strong><span>eRopi Indonesia, Freedom in Style</span></div>
+      </div>
+      <nav class="footer-col" aria-label="Jelajahi">
+        <h3>Jelajahi</h3>
+        <a href="#katalog">Katalog desain</a>
+        <a href="#ramadan">Koleksi Ramadan</a>
+        <a href="#order-builder">Susun pesan order</a>
+        <a href="#faq">Tanya jawab</a>
+      </nav>
+      <div class="footer-col">
+        <h3>Kontak</h3>
+        <a href="https://www.instagram.com/eropi.id/" target="_blank" rel="noopener">Instagram @eropi.id</a>
+        <a href="https://wa.me/6285293818593" target="_blank" rel="noopener">WhatsApp +62 852-9381-8593</a>
+        <a href="#atas" class="footer-top-link">Kembali ke atas ↑</a>
+      </div>
     </div>
-    <p>Jersey dan kaos custom. Free design, tanpa minimal order, satuan bisa.</p>
-    <div class="footer-links">
-      <a href="https://www.instagram.com/eropi.id/" target="_blank" rel="noopener">Instagram @eropi.id</a>
-      <a href="https://wa.me/6285293818593" target="_blank" rel="noopener">WhatsApp +62 852-9381-8593</a>
-    </div>
+    <p class="footer-note">Jersey dan kaos custom. Free design, tanpa minimal order, satuan bisa.</p>
+    <div class="footer-wordmark" aria-hidden="true">EROPI<span>SPORT</span></div>
   </footer>
 
   <a class="floating-wa" href="https://wa.me/6285293818593?text=Halo%20Eropi%20Sport%2C%20saya%20mau%20tanya%20jersey%20atau%20kaos%20custom." target="_blank" rel="noopener" aria-label="Chat Eropi Sport lewat WhatsApp">
@@ -449,6 +465,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

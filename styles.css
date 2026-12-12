@@ -1513,3 +1513,92 @@ html, body { overflow-x: clip; }
   -webkit-text-fill-color: var(--red-bright);
 }
 .builder-head > p.section-label { color: var(--red-bright); }
+
+/* ===== v6: Fontshare + pola CTA Gallery + footer tipografi + mikro-animasi 60fps ===== */
+body { font-family: "Satoshi", ui-sans-serif, system-ui, sans-serif; }
+h1, h2, h3, .giant-word, .footer-wordmark, .stat-num, .step-num {
+  font-family: "Clash Display", "Satoshi", ui-sans-serif, sans-serif;
+  letter-spacing: -0.01em;
+}
+h1, h2 { font-weight: 600; }
+
+/* Mikro-animasi ala 60fps: rasa tekan memegas, bukan kaku */
+.button, .header-cta, .chip, .filters button, .faq-q, .floating-wa, .pick-design, button {
+  transition: transform .35s cubic-bezier(.34, 1.56, .64, 1), background-color .25s ease, color .25s ease, border-color .25s ease, box-shadow .3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.button:active, .header-cta:active, .chip:active, .filters button:active, .floating-wa:active, .pick-design:active {
+  transform: scale(.955);
+  transition-duration: .08s;
+}
+.button { position: relative; overflow: hidden; }
+.button::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%);
+  transform: translateX(-120%); transition: transform .7s ease; pointer-events: none;
+}
+.button:hover::after { transform: translateX(120%); }
+
+/* Pola CTA Gallery: tombol utama dengan cakram panah yang meluncur */
+.button-arrow { display: inline-flex; align-items: center; gap: 14px; }
+.button-disc {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--red); color: #fff; font-weight: 700;
+  transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+}
+.button-arrow:hover .button-disc { transform: translateX(4px) rotate(-8deg) scale(1.08); }
+.cta-reassure {
+  margin: 20px auto 0; max-width: 42ch; color: rgba(255,255,255,.72);
+  font-size: .95rem; font-weight: 500; text-transform: none; letter-spacing: 0;
+}
+
+/* Kartu muncul berurutan ala 60fps (feature cards pop) */
+.reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+.gallery-item { transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), border-color .3s ease, box-shadow .3s ease; }
+.gallery-item:hover { transform: translateY(-6px) rotate(0deg) scale(1.015); }
+
+/* Denyut halus tombol WhatsApp melayang */
+.floating-wa { box-shadow: 0 12px 32px rgba(18,140,75,.45); }
+.floating-wa::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 2px solid rgba(37,211,102,.7); animation: wa-ring 2.6s ease-out infinite; pointer-events: none;
+}
+@keyframes wa-ring {
+  0% { transform: scale(1); opacity: .8; }
+  70%, 100% { transform: scale(1.18); opacity: 0; }
+}
+
+/* Footer pola Footer Design: kolom rapi + wordmark tipografi raksasa */
+footer { display: block; padding-bottom: 0; overflow: hidden; }
+.footer-top {
+  display: grid; gap: 34px; grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .footer-top { grid-template-columns: 1.4fr 1fr 1fr; align-items: start; }
+}
+.footer-col { display: grid; gap: 10px; align-content: start; }
+.footer-col h3 {
+  margin: 0 0 4px; font-size: .82rem; font-weight: 700;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--red-bright);
+}
+.footer-col a { font-weight: 600; color: rgba(255,255,255,.82); text-decoration: none; width: fit-content; }
+.footer-col a:hover { color: #fff; transform: translateX(3px); }
+.footer-col a { transition: transform .3s cubic-bezier(.34, 1.56, .64, 1), color .25s ease; }
+.footer-note { margin: 34px 0 0; color: rgba(255,255,255,.6); max-width: 44ch; }
+.footer-wordmark {
+  margin-top: 26px; line-height: .82; font-weight: 700; white-space: nowrap;
+  font-size: clamp(3.4rem, 13.5vw, 12rem); letter-spacing: .01em;
+  color: transparent; -webkit-text-stroke: 2px rgba(255,51,85,.55);
+  transform: translateY(12%);
+  user-select: none;
+}
+.footer-wordmark span {
+  background: var(--grad-fire); -webkit-background-clip: text; background-clip: text;
+  -webkit-text-stroke: 0; color: transparent; margin-left: .18em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-wa::before { animation: none; }
+  .button::after { display: none; }
+}
+.final-cta .cta-reassure { color: rgba(255,255,255,.75); font-weight: 500; letter-spacing: 0; text-transform: none; }
